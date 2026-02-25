@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choisir une ligne - Horaires</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    .box { max-width: 520px; padding: 1.25rem; border: 1px solid #ddd; border-radius: 12px; }
+    label { display: block; margin-bottom: .5rem; font-weight: 600; }
+    select, button { width: 100%; padding: .75rem; font-size: 1rem; }
+    button { margin-top: .75rem; cursor: pointer; }
+    .hint { margin-top: .75rem; color: #555; font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Horaires par ligne</h1>
+
+    <label for="ligne">Sélectionnez votre ligne :</label>
+    <select id="ligne" name="ligne">
+      <option value="" selected disabled>— Choisir une ligne —</option>
+      <option value="https://seal.transport-manager.net/puygront/l1/">L1</option>
+      <option value="https://seal.transport-manager.net/puygront/l2/">Ligne 2</option>
+      <option value="https://seal.transport-manager.net/puygront/l3/">Ligne 3</option>
+      <option value="https://seal.transport-manager.net/puygront/l4/">Ligne 4</option>
+    </select>
+
+    <!-- Bouton optionnel (utile si vous ne voulez pas rediriger “sur changement”) -->
+    <button id="go" type="button">Voir les horaires</button>
+
+    <p class="hint">Vous serez redirigé vers la page horaires de la ligne choisie.</p>
+  </div>
+
+  <script>
+    const select = document.getElementById("ligne");
+    const btn = document.getElementById("go");
+
+    function redirectToSelectedLine() {
+      const url = select.value;
+      if (url) window.location.href = url;
+    }
+
+    // Redirection immédiate au changement (décommentez si vous voulez 100% auto)
+    select.addEventListener("change", redirectToSelectedLine);
+
+    // Redirection au clic sur le bouton (en complément)
+    btn.addEventListener("click", redirectToSelectedLine);
+  </script>
+</body>
+</html>
