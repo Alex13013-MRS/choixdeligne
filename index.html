@@ -4,48 +4,141 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Choisir une ligne - Horaires</title>
+
   <style>
-    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
-    .box { max-width: 520px; padding: 1.25rem; border: 1px solid #ddd; border-radius: 12px; }
-    label { display: block; margin-bottom: .5rem; font-weight: 600; }
-    select, button { width: 100%; padding: .75rem; font-size: 1rem; }
-    button { margin-top: .75rem; cursor: pointer; }
-    .hint { margin-top: .75rem; color: #555; font-size: .95rem; }
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      margin-bottom: 1rem;
+      transition: 0.3s;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.9rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #999;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+      font-size: 0.9rem;
+      background: #999;
+      transition: 0.3s;
+    }
   </style>
 </head>
+
 <body>
+
   <div class="box">
     <h1>Horaires par ligne</h1>
 
-    <label for="ligne">Sélectionnez votre ligne :</label>
-    <select id="ligne" name="ligne">
+    <div id="badge" class="badge">Aucune ligne sélectionnée</div>
+
+    <select id="ligne">
       <option value="" selected disabled>— Choisir une ligne —</option>
-      <option value="https://seal.transport-manager.net/puygront/l1/">Ligne 1</option>
-      <option value="https://seal.transport-manager.net/puygront/l2/">Ligne 2</option>
-      <option value="https://seal.transport-manager.net/puygront/l3/">Ligne 3</option>
-      <option value="https://seal.transport-manager.net/puygront/l4/">Ligne 4</option>
+      <option value="l1">L1</option>
+      <option value="l2">Ligne 2</option>
+      <option value="l3">Ligne 3</option>
+      <option value="l4">Ligne 4</option>
+      <option value="skibus">Ski Bus</option>
     </select>
 
-    <!-- Bouton optionnel (utile si vous ne voulez pas rediriger “sur changement”) -->
-    <button id="go" type="button">Voir les horaires</button>
-
-    <p class="hint">Vous serez redirigé vers la page horaires de la ligne choisie.</p>
+    <button id="go">Voir les horaires</button>
   </div>
 
   <script>
+    const lignes = {
+      l1: {
+        url: "https://seal.transport-manager.net/puygront/l1/",
+        color: "#e30613"   // Rouge
+      },
+      l2: {
+        url: "https://seal.transport-manager.net/puygront/l2/",
+        color: "#009640"   // Vert
+      },
+      l3: {
+        url: "https://seal.transport-manager.net/puygront/l3/",
+        color: "#0072ce"   // Bleu
+      },
+      l4: {
+        url: "https://seal.transport-manager.net/puygront/l4/",
+        color: "#f39200"   // Orange
+      },
+      skibus: {
+        url: "https://seal.transport-manager.net/puygront/skibus/",
+        color: "#6a1b9a"   // Violet (modifiable selon votre charte)
+      }
+    };
+
     const select = document.getElementById("ligne");
-    const btn = document.getElementById("go");
+    const button = document.getElementById("go");
+    const badge = document.getElementById("badge");
 
-    function redirectToSelectedLine() {
-      const url = select.value;
-      if (url) window.location.href = url;
-    }
+    // Mise à jour visuelle lors de la sélection (sans redirection)
+    select.addEventListener("change", function () {
+      const selected = lignes[this.value];
+      if (selected) {
+        button.style.background = selected.color;
+        badge.style.background = selected.color;
+        badge.textContent = this.options[this.selectedIndex].text;
+      }
+    });
 
-    // Redirection immédiate au changement (décommentez si vous voulez 100% auto)
-    select.addEventListener("change", redirectToSelectedLine);
-
-    // Redirection au clic sur le bouton (en complément)
-    btn.addEventListener("click", redirectToSelectedLine);
+    // Redirection uniquement au clic
+    button.addEventListener("click", function () {
+      const selected = lignes[select.value];
+      if (selected) {
+        window.location.href = selected.url;
+      } else {
+        alert("Veuillez sélectionner une ligne.");
+      }
+    });
   </script>
+
 </body>
 </html>
